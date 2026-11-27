@@ -101,6 +101,25 @@ The score sets the order. Tiers are a judgment call:
 Give a one-line reason when equal scores land in different tiers. Show the ranked list to the
 user and adjust it before writing.
 
+## Updating an existing map
+
+If journeys.yaml exists, run steps 1–5 in full, but hold the step 1 grilling until the end.
+Don't show the existing map to the explorers. Compare their reports with it afterwards.
+
+- **Challenge:** for each journey, list where the new trace contradicts the map: services,
+  side effects, observe, within, permissions, status, or a success state the code no longer
+  reaches. Check whether each open item in findings.md is still present, fixed or changed.
+- **New:** capabilities that fit no journey become candidates.
+- **Expand:** new behaviour inside a journey becomes side effects or variants on that entry.
+
+Settle by reading the code whatever the code can settle. Then call `grilling` on what's left:
+contradictions where the intent is unclear, new candidates, removals and tier changes.
+Write only after that.
+
+Keep existing ids and leave unchanged entries as they are. Remove a journey only after the
+user confirms. Mark resolved findings with the ref where they no longer reproduce. Tell the
+user what is new, what changed, what was removed and which tiers moved.
+
 ## Keep the map clean
 
 Write anything that isn't map content to `findings.md`. That includes suspected bugs,
